@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="crestGold" x1="20" y1="15" x2="100" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b4569"/>
+      <stop offset="50%" stop-color="#6d294c"/>
+      <stop offset="100%" stop-color="#9e5a7c"/>
+    </linearGradient>
+  </defs>
+  <!-- Delicate Crown -->
+  <path d="M46 31 C49 23, 55 18, 60 15 C65 18, 71 23, 74 31 Z" stroke="url(#crestGold)" stroke-width="2.1" stroke-linejoin="round" fill="rgba(139,69,105,0.08)"/>
+  <circle cx="60" cy="12.5" r="2.2" fill="url(#crestGold)"/>
+  <path d="M43 34 C51 31, 69 31, 77 34" stroke="url(#crestGold)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Left & Right Ears -->
+  <path d="M44 38 C32 35, 22 44, 24 57 C25 66, 33 72, 42 69" stroke="url(#crestGold)" stroke-width="2.2" stroke-linecap="round" fill="rgba(139,69,105,0.05)"/>
+  <path d="M41 44 C33 44, 29 50, 31 58" stroke="url(#crestGold)" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+  <path d="M76 38 C88 35, 98 44, 96 57 C95 66, 87 72, 78 69" stroke="url(#crestGold)" stroke-width="2.2" stroke-linecap="round" fill="rgba(139,69,105,0.05)"/>
+  <path d="M79 44 C87 44, 91 50, 89 58" stroke="url(#crestGold)" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+  <!-- Forehead & Tilak -->
+  <path d="M44 37 C48 31, 72 31, 76 37 C80 45, 79 56, 73 63" stroke="url(#crestGold)" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M47 63 C41 56, 40 45, 44 37" stroke="url(#crestGold)" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M60 39 L60 46" stroke="url(#crestGold)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="60" cy="48.5" r="1.4" fill="url(#crestGold)"/>
+  <!-- Eyes -->
+  <path d="M48 51 Q52 48.5 55 51" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M65 51 Q68 48.5 72 51" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Trunk -->
+  <path d="M55 58 C55 69, 56 80, 62 85 C67 89, 75 87, 75 81 C75 77, 71 76, 69 78" stroke="url(#crestGold)" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M65 58 C65 65, 65 72, 68 75" stroke="url(#crestGold)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Tusks -->
+  <path d="M49 65 C46 70, 47 75, 51 76" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M71 65 C74 68, 74 71, 72 73" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Subtle Lotus Base Arc -->
+  <path d="M36 93 Q60 103 84 93" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+  <path d="M46 98 Q60 105 74 98" stroke="url(#crestGold)" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+</svg>

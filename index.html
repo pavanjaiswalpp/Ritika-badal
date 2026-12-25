@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siya &amp; Dev — Wedding Invitation</title>
+  <meta name="description" content="Wedding invitation for Siya & Dev — 21 February 2027, Jodhpur." />
+
+  <!-- Matching Editorial Wedding Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Libre+Caslon+Display&family=Tiro+Devanagari+Hindi&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" href="assets/ganesha-emblem.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro-active">
+  <!-- Soft Warm Editorial Desktop Stage -->
+  <div class="stage-backdrop" aria-hidden="true"></div>
+
+  <div class="invitation-shell" id="appShell">
+    <!-- Floating Rose Petals Layer -->
+    <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         STAGE 0: VIDEO LOADING SCREEN (CONFIGURABLE IN config.js)
+         ========================================================= -->
+    <div class="loading-overlay" id="loadingOverlay" role="dialog" aria-label="Loading Wedding Invitation">
+      <div class="loading-video-wrap" id="loadingVideoWrap">
+        <video
+          id="loadingVideo"
+          class="loading-video"
+          src="assets/loading-intro.mp4"
+          poster="assets/loading-poster.jpg"
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
+
+      <p class="loading-caption" id="loadingCaption" hidden></p>
+
+      <div class="loading-controls">
+        <button
+          type="button"
+          class="loading-fab"
+          id="loadingMuteBtn"
+          aria-label="Unmute loading video"
+          aria-pressed="false"
+          title="Sound On / Off"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path class="vol-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <line class="vol-slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button type="button" class="loading-skip-btn" id="loadingSkipBtn">
+          Skip
+        </button>
+      </div>
+
+      <div class="loading-progress-track" id="loadingProgressTrack" aria-hidden="true">
+        <div class="loading-progress-fill" id="loadingProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         STAGE 1: INTRO SILK CURTAIN & GANESHA ORGANZA VEIL
+         ========================================================= -->
+    <div class="intro-overlay" id="introOverlay" role="dialog" aria-label="Wedding Invitation Cover">
+      <!-- Ganesha Organza Blessing Veil (Behind Parted Silk Curtains) -->
+      <div class="blessing-stage" id="blessingStage">
+        <div class="blessing-valance" id="blessingValance">
+          <img
+            src="assets/ganesha-veil.jpg"
+            alt="Lord Ganesha seated on a lotus behind sheer organza curtain"
+            class="blessing-veil-art"
+          />
+          <div class="blessing-text-layer">
+            <p class="mantra-line blessing-mantra">
+              <span class="rule"></span>
+              <span data-field="mantra">॥ श्री गणेशाय नमः ॥</span>
+              <span class="rule"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Luxury Silk Curtain Cover (Left & Right Mirrored Panels) -->
+      <div class="curtain-panels" id="curtainPanels">
+        <div class="curtain-half curtain-left" id="curtainLeft">
+          <img src="assets/curtain-panel-left.jpg" alt="" class="curtain-art" aria-hidden="true" />
+        </div>
+        <div class="curtain-half curtain-right" id="curtainRight">
+          <img src="assets/curtain-panel-left.jpg" alt="" class="curtain-art mirrored" aria-hidden="true" />
+        </div>
+
+        <!-- Sweeping Diagonal Silk Gleam -->
+        <div class="silk-gleam" aria-hidden="true"></div>
+
+        <!-- Cover Typography Header -->
+        <header class="cover-header" id="coverHeader">
+          <img src="assets/ganesha-emblem.svg" alt="" class="crest-icon" aria-hidden="true" />
+          <p class="mantra-line cover-mantra">
+            <span class="rule gold-rule"></span>
+            <span data-field="shubhVivahLabel">शुभ विवाह</span>
+            <span class="rule gold-rule"></span>
+          </p>
+          <h1 class="couple-title">
+            <span class="bride-word" data-field="brideFirst">Siya</span>
+            <span class="amp">&amp;</span>
+            <span class="groom-word" data-field="groomFirst">Dev</span>
+          </h1>
+          <p class="cover-meta">
+            <span data-field="shortDate">21 February 2027</span>
+            <span class="diamond" aria-hidden="true">◆</span>
+            <span data-field="city">Jodhpur</span>
+          </p>
+        </header>
+
+        <!-- Interactive Satin Corset Lacing, Pearl Drape, Bow & Ruby Jhumka -->
+        <button
+          type="button"
+          class="ribbon-trigger"
+          id="ribbonTrigger"
+          aria-label="Pull the jhumka or tap to untie ribbon and open invitation"
+        >
+          <!-- Draped Pearl Garlands toward Peacocks -->
+          <svg class="pearl-drape-svg" viewBox="0 0 420 120" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="pearlBall" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="65%" stop-color="#f7eaee" />
+                <stop offset="100%" stop-color="#cdb1bd" />
+              </radialGradient>
+            </defs>
+            <path d="M0 32 Q105 74 205 56" stroke="url(#pearlBall)" stroke-width="5.5" stroke-dasharray="0.1 10" stroke-linecap="round" opacity="0.92" />
+            <path d="M0 44 Q105 84 205 58" stroke="url(#pearlBall)" stroke-width="4.5" stroke-dasharray="0.1 9" stroke-linecap="round" opacity="0.82" />
+            <path d="M420 32 Q315 74 215 56" stroke="url(#pearlBall)" stroke-width="5.5" stroke-dasharray="0.1 10" stroke-linecap="round" opacity="0.92" />
+            <path d="M420 44 Q315 84 215 58" stroke="url(#pearlBall)" stroke-width="4.5" stroke-dasharray="0.1 9" stroke-linecap="round" opacity="0.82" />
+          </svg>
+
+          <!-- Satin Lacing + 3D Mauve Bow + Gold/Ruby Jhumka -->
+          <svg class="lacing-svg" viewBox="0 0 240 296" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="satinH" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#5d2244" />
+                <stop offset="22%" stop-color="#9e5381" />
+                <stop offset="50%" stop-color="#e1accb" />
+                <stop offset="78%" stop-color="#924875" />
+                <stop offset="100%" stop-color="#561c3d" />
+              </linearGradient>
+              <linearGradient id="satinBowLoopL" x1="0%" y1="10%" x2="100%" y2="90%">
+                <stop offset="0%" stop-color="#7c3760" />
+                <stop offset="32%" stop-color="#be7ca5" />
+                <stop offset="54%" stop-color="#e5bed6" />
+                <stop offset="82%" stop-color="#8b426c" />
+                <stop offset="100%" stop-color="#5c2043" />
+              </linearGradient>
+              <linearGradient id="satinBowLoopR" x1="100%" y1="10%" x2="0%" y2="90%">
+                <stop offset="0%" stop-color="#7c3760" />
+                <stop offset="32%" stop-color="#be7ca5" />
+                <stop offset="54%" stop-color="#e5bed6" />
+                <stop offset="82%" stop-color="#8b426c" />
+                <stop offset="100%" stop-color="#5c2043" />
+              </linearGradient>
+              <linearGradient id="satinTail" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8f4670" />
+                <stop offset="50%" stop-color="#b56c98" />
+                <stop offset="100%" stop-color="#5f2245" />
+              </linearGradient>
+              <linearGradient id="jhumkaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff0bc" />
+                <stop offset="38%" stop-color="#dfb25a" />
+                <stop offset="75%" stop-color="#b27c2e" />
+                <stop offset="100%" stop-color="#7d5218" />
+              </linearGradient>
+              <radialGradient id="rubyGem" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#ff6b92" />
+                <stop offset="42%" stop-color="#ba1946" />
+                <stop offset="100%" stop-color="#610722" />
+              </radialGradient>
+              <filter id="dropSoft" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#4e1834" flood-opacity="0.34" />
+              </filter>
+            </defs>
+
+            <!-- 6 Beaded Gold Eyelets -->
+            <g class="eyelets">
+              <circle cx="72" cy="24" r="7.2" fill="#4f1e3b" stroke="url(#jhumkaGold)" stroke-width="3" />
+              <circle cx="168" cy="24" r="7.2" fill="#4f1e3b" stroke="url(#jhumkaGold)" stroke-width="3" />
+              <circle cx="78" cy="70" r="7.2" fill="#4f1e3b" stroke="url(#jhumkaGold)" stroke-width="3" />
+              <circle cx="162" cy="70" r="7.2" fill="#4f1e3b" stroke="url(#jhumkaGold)" stroke-width="3" />
+              <circle cx="84" cy="116" r="7.2" fill="#4f1e3b" stroke="url(#jhumkaGold)" stroke-width="3" />
+              <circle cx="156" cy="116" r="7.2" fill="#4f1e3b" stroke="url(#jhumkaGold)" stroke-width="3" />
+            </g>
+
+            <!-- Criss-Cross Satin Ribbons -->
+            <g filter="url(#dropSoft)" class="ribbon-laces">
+              <path class="lace lace-1" d="M72 24 L162 70" stroke="url(#satinH)" stroke-width="11" stroke-linecap="round" />
+              <path class="lace lace-2" d="M168 24 L78 70" stroke="url(#satinH)" stroke-width="11" stroke-linecap="round" />
+              <path class="lace lace-3" d="M78 70 L156 116" stroke="url(#satinH)" stroke-width="11" stroke-linecap="round" />
+              <path class="lace lace-4" d="M162 70 L84 116" stroke="url(#satinH)" stroke-width="11" stroke-linecap="round" />
+              <path class="lace lace-5" d="M84 116 L120 158" stroke="url(#satinH)" stroke-width="11" stroke-linecap="round" />
+              <path class="lace lace-6" d="M156 116 L120 158" stroke="url(#satinH)" stroke-width="11" stroke-linecap="round" />
+            </g>
+
+            <!-- Plump Satin Bow & Hanging Gold-Ruby-Pearl Jhumka -->
+            <g class="satin-bow" filter="url(#dropSoft)">
+              <!-- Notched Bow Tails -->
+              <path d="M114 166 C90 192, 74 220, 66 248 L88 234 L100 246 C104 218, 110 194, 118 172 Z" fill="url(#satinTail)" stroke="#4c1936" stroke-width="0.6" />
+              <path d="M126 166 C150 192, 166 220, 174 248 L152 234 L140 246 C136 218, 130 194, 122 172 Z" fill="url(#satinTail)" stroke="#4c1936" stroke-width="0.6" />
+              <!-- Left & Right Bow Loops -->
+              <path d="M118 160 C86 122, 34 128, 36 168 C38 206, 90 198, 118 168 Z" fill="url(#satinBowLoopL)" stroke="#ecc0db" stroke-width="0.8" />
+              <path d="M122 160 C154 122, 206 128, 204 168 C202 206, 150 198, 122 168 Z" fill="url(#satinBowLoopR)" stroke="#ecc0db" stroke-width="0.8" />
+              <!-- Silk Crease Folds -->
+              <path d="M108 162 C82 146, 56 154, 52 168 M108 168 C82 174, 62 182, 54 180" stroke="#531b3c" stroke-width="2" stroke-linecap="round" opacity="0.52" />
+              <path d="M132 162 C158 146, 184 154, 188 168 M132 168 C158 174, 178 182, 186 180" stroke="#531b3c" stroke-width="2" stroke-linecap="round" opacity="0.52" />
+              <!-- Center Knot -->
+              <rect x="108" y="148" width="24" height="28" rx="9" fill="url(#satinH)" stroke="#f0c7df" stroke-width="0.8" />
+
+              <!-- Gold, Ruby & Pearl Jhumka Pendant -->
+              <g class="latkan-charm">
+                <!-- Top Teardrop Ruby Stud -->
+                <path d="M120 176 C126 182, 130 189, 126 196 C123 200, 117 200, 114 196 C110 189, 114 182, 120 176 Z" fill="url(#jhumkaGold)" stroke="#7f5219" stroke-width="0.8" />
+                <ellipse cx="120" cy="189" rx="4.2" ry="5.6" fill="url(#rubyGem)" />
+                <circle cx="118.5" cy="187" r="1.2" fill="#ffffff" opacity="0.85" />
+                <!-- Gold Jhumka Dome -->
+                <circle cx="120" cy="203" r="3" fill="url(#jhumkaGold)" />
+                <path d="M101 226 C103 204, 137 204, 139 226 Z" fill="url(#jhumkaGold)" stroke="#7d5218" stroke-width="0.9" />
+                <!-- Filigree Granulation & Rim Pearls -->
+                <path d="M103 222 Q120 229 137 222" stroke="#7d5218" stroke-width="1" fill="none" />
+                <g fill="#fff8f5" stroke="#c8acba" stroke-width="0.4">
+                  <circle cx="104" cy="228" r="2.2" /><circle cx="110" cy="229" r="2.2" />
+                  <circle cx="115" cy="230" r="2.2" /><circle cx="120" cy="230" r="2.2" />
+                  <circle cx="125" cy="230" r="2.2" /><circle cx="130" cy="229" r="2.2" />
+                  <circle cx="136" cy="228" r="2.2" />
+                </g>
+                <!-- 5 Pearl Strands with Ruby Drops -->
+                <g stroke="#fbf4f6" stroke-width="2.4" stroke-dasharray="0.1 4.8" stroke-linecap="round">
+                  <line x1="106" y1="232" x2="106" y2="258" />
+                  <line x1="113" y1="233" x2="113" y2="266" />
+                  <line x1="120" y1="233" x2="120" y2="272" />
+                  <line x1="127" y1="233" x2="127" y2="266" />
+                  <line x1="134" y1="232" x2="134" y2="258" />
+                </g>
+                <g fill="url(#rubyGem)">
+                  <ellipse cx="106" cy="262" rx="2.6" ry="3.6" />
+                  <ellipse cx="113" cy="270" rx="2.8" ry="3.8" />
+                  <ellipse cx="120" cy="277" rx="3.2" ry="4.4" />
+                  <ellipse cx="127" cy="270" rx="2.8" ry="3.8" />
+                  <ellipse cx="134" cy="262" rx="2.6" ry="3.6" />
+                </g>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Clean Hint Matching Template -->
+          <span class="pull-guide">
+            <span class="pull-guide-text" data-field="curtainHint">Pull the jhumka</span>
+            <svg class="pull-chevron" width="16" height="9" viewBox="0 0 16 9" fill="none" aria-hidden="true">
+              <path d="M2 1.5L8 7.5L14 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Discreet Skip Option -->
+        <button type="button" class="skip-intro-btn" id="skipIntroBtn" data-field="skipIntroText">
+          Skip
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MAIN SCROLLABLE WEDDING WEBSITE (SIMPLE & SHORT)
+         ========================================================= -->
+    <main class="wedding-main" id="weddingMain">
+      <!-- SECTION 1: HERO (JODHPUR SUNSET BALCONY) -->
+      <section class="hero-section" id="hero">
+        <img
+          src="assets/hero-jodhpur.jpg"
+          alt="Siya and Dev holding hands overlooking Jodhpur and Mehrangarh Fort"
+          class="hero-artwork"
+        />
+        <div class="hero-sun-glow" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <img src="assets/ganesha-emblem.svg" alt="" class="crest-icon" aria-hidden="true" />
+          <p class="mantra-line hero-mantra">
+            <span class="rule gold-rule"></span>
+            <span data-field="mantra">॥ श्री गणेशाय नमः ॥</span>
+            <span class="rule gold-rule"></span>
+          </p>
+          <h2 class="couple-title hero-names">
+            <span class="bride-word" data-field="brideFirst">Siya</span>
+            <span class="amp">&amp;</span>
+            <span class="groom-word" data-field="groomFirst">Dev</span>
+          </h2>
+          <p class="cover-meta">
+            <span data-field="shortDate">21 February 2027</span>
+            <span class="diamond" aria-hidden="true">◆</span>
+            <span data-field="city">Jodhpur</span>
+          </p>
+        </div>
+
+        <a href="#invitation" class="scroll-pill" id="scrollDownBtn">
+          <span>Scroll</span>
+          <svg width="13" height="8" viewBox="0 0 13 8" fill="none" aria-hidden="true">
+            <path d="M1.5 1.5L6.5 6.5L11.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </section>
+
+      <!-- SECTION 2: OUR INVITATION (PEACOCK SILK DOORS + FORMAL CARD) -->
+      <section class="section invitation-section" id="invitation">
+        <img src="assets/floral-backdrop.jpg" alt="" class="section-floral-bg" aria-hidden="true" />
+
+        <div class="section-inner">
+          <h2 class="script-heading reveal-on-scroll" data-field="invitationEyebrow">Our invitation</h2>
+
+          <div class="invitation-frame reveal-on-scroll" id="invitationFrame">
+            <!-- Formal Stationery Card Inside -->
+            <article class="formal-card" aria-label="Formal Wedding Invitation">
+              <div class="card-inner-border">
+                <span class="kundan-dot tl" aria-hidden="true"></span>
+                <span class="kundan-dot br" aria-hidden="true"></span>
+
+                <img src="assets/ganesha-card.jpg" alt="" class="card-ganesha" aria-hidden="true" />
+                <p class="card-mantra" data-field="mantra">॥ श्री गणेशाय नमः ॥</p>
+                <p class="card-blessing" data-field="eldersBlessing">
+                  With the blessings of our elders, we invite you to celebrate the wedding of
+                </p>
+
+                <h3 class="card-person" data-field="brideFullName">Siya Kapoor</h3>
+                <p class="card-parents" data-field="brideParents">Daughter of Nisha &amp; Rajiv Kapoor</p>
+
+                <p class="card-with">
+                  <span class="rule gold-rule"></span>
+                  <span class="dot">●</span>
+                  <span>with</span>
+                  <span class="dot">●</span>
+                  <span class="rule gold-rule"></span>
+                </p>
+
+                <h3 class="card-person" data-field="groomFullName">Dev Singh</h3>
+                <p class="card-parents" data-field="groomParents">Son of Aditi &amp; Vikram Singh</p>
+
+                <div class="card-divider" aria-hidden="true"></div>
+
+                <div class="card-details">
+                  <p class="card-date" data-field="ceremonyDayDate">Sunday, 21 February 2027</p>
+                  <p class="card-times" data-field="ceremonyTimings">Baraat at 4:30 pm · Pheras at 6:00 pm</p>
+                  <p class="card-venue" data-field="venueName">Umaid Bhawan Palace</p>
+                  <p class="card-address" data-field="venueAddress">Circuit House Road, Jodhpur, Rajasthan</p>
+                </div>
+
+                <a
+                  href="https://maps.google.com/?q=Umaid+Bhawan+Palace+Jodhpur+Rajasthan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-chip"
+                  id="venueMapLink"
+                >
+                  Get Directions ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- Double Silk Peacock Doors -->
+            <button
+              type="button"
+              class="door-overlay"
+              id="invitationDoorsBtn"
+              aria-label="Open wedding invitation doors"
+            >
+              <span class="door-half door-left">
+                <img src="assets/curtain-panel-left.jpg" alt="" class="door-art" aria-hidden="true" />
+              </span>
+              <span class="door-half door-right">
+                <img src="assets/curtain-panel-left.jpg" alt="" class="door-art mirrored" aria-hidden="true" />
+              </span>
+              <span class="door-bow-wrap">
+                <svg class="door-bow-svg" viewBox="0 0 150 96" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="doorBowL" x1="0%" y1="10%" x2="100%" y2="90%">
+                      <stop offset="0%" stop-color="#7c3760" />
+                      <stop offset="45%" stop-color="#dcadc9" />
+                      <stop offset="100%" stop-color="#5d2043" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M70 46 C54 68, 44 82, 38 92 L58 78 L66 88 C70 72, 72 56, 74 48 Z" fill="#6d2850" />
+                  <path d="M80 46 C96 68, 106 82, 112 92 L92 78 L84 88 C80 72, 78 56, 76 48 Z" fill="#6d2850" />
+                  <path d="M72 42 C46 14, 10 20, 12 46 C14 70, 50 68, 72 46 Z" fill="url(#doorBowL)" stroke="#f0c7df" stroke-width="0.9" />
+                  <path d="M78 42 C104 14, 140 20, 138 46 C136 70, 100 68, 78 46 Z" fill="url(#doorBowL)" stroke="#f0c7df" stroke-width="0.9" />
+                  <rect x="65" y="34" width="20" height="22" rx="8" fill="url(#doorBowL)" stroke="#f0c7df" stroke-width="0.9" />
+                </svg>
+                <span class="door-tap-label">Tap to open</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SAVE THE DATE (EMBROIDERY HOOP + JAN->FEB FLIP + HEART + COUNTDOWN) -->
+      <section class="section save-date-section" id="save-the-date">
+        <img src="assets/floral-backdrop.jpg" alt="" class="section-floral-bg" aria-hidden="true" />
+
+        <div class="section-inner">
+          <p class="eyebrow-line reveal-on-scroll">
+            <span class="rule gold-rule"></span>
+            <span class="dot">●</span>
+            <span data-field="saveTheDateEyebrow">A SUNDAY IN JODHPUR</span>
+            <span class="dot">●</span>
+            <span class="rule gold-rule"></span>
+          </p>
+          <h2 class="script-heading reveal-on-scroll" data-field="saveTheDateHeading">Save the date</h2>
+
+          <div class="embroidery-hoop-wrap reveal-on-scroll" id="hoopSection">
+            <div class="hoop-hanging-line" aria-hidden="true"></div>
+            <div class="embroidery-hoop-frame">
+              <img
+                src="assets/embroidery-hoop.jpg"
+                alt="Floral embroidered wooden hoop framing the wedding calendar"
+                class="hoop-photo"
+              />
+              <!-- Live Calendar Inside Linen Circle (Prev Month -> Wedding Month Flip) -->
+              <div class="hoop-canvas" aria-label="Wedding Month Calendar">
+                <div class="cal-flip-stage">
+                  <div class="cal-month-view cal-prev" id="calPrevMonth" aria-hidden="true"></div>
+                  <div class="cal-month-view cal-curr" id="calCurrMonth"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="save-date-link reveal-on-scroll" id="icsDownloadBtn" title="Download Calendar Reminder (.ics)">
+            <span data-field="ceremonyDayDate">Sunday, 21 February 2027</span>
+          </button>
+
+          <!-- Live Countdown -->
+          <div class="countdown-row reveal-on-scroll" id="countdownRow" aria-live="polite">
+            <div class="count-unit">
+              <span class="count-val" id="cdDays">00</span>
+              <span class="count-label">Days</span>
+            </div>
+            <span class="count-sep" aria-hidden="true">◆</span>
+            <div class="count-unit">
+              <span class="count-val" id="cdHours">00</span>
+              <span class="count-label">Hours</span>
+            </div>
+            <span class="count-sep" aria-hidden="true">◆</span>
+            <div class="count-unit">
+              <span class="count-val" id="cdMinutes">00</span>
+              <span class="count-label">Minutes</span>
+            </div>
+            <span class="count-sep" aria-hidden="true">◆</span>
+            <div class="count-unit">
+              <span class="count-val" id="cdSeconds">00</span>
+              <span class="count-label">Seconds</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: THE CELEBRATIONS (COMPACT SCHEDULE) & RSVP -->
+      <section class="section celebrations-section" id="celebrations">
+        <div class="section-inner">
+          <p class="eyebrow-line reveal-on-scroll">
+            <span class="rule gold-rule"></span>
+            <span class="dot">●</span>
+            <span data-field="celebrationsRange">19 – 21 FEBRUARY</span>
+            <span class="dot">●</span>
+            <span class="rule gold-rule"></span>
+          </p>
+          <h2 class="script-heading reveal-on-scroll" data-field="celebrationsHeading">The celebrations</h2>
+
+          <div class="events-list" id="eventsList">
+            <!-- Populated from config.js events array -->
+          </div>
+
+          <!-- Simple RSVP Card -->
+          <div class="rsvp-card reveal-on-scroll">
+            <h3 class="rsvp-title" data-field="rsvpTitle">Kindly RSVP</h3>
+            <p class="rsvp-note" data-field="rsvpNote">
+              We would be honoured by your presence as we begin our forever.
+            </p>
+            <button type="button" class="pill-btn primary-pill" id="rsvpActionBtn" data-field="rsvpButtonLabel">
+              Send Your Blessings / RSVP
+            </button>
+          </div>
+
+          <footer class="site-footer">
+            <img src="assets/ganesha-emblem.svg" alt="" class="footer-crest" aria-hidden="true" />
+            <p class="footer-line" data-field="footerLine">Save us a dance in Jodhpur.</p>
+            <p class="footer-love" data-field="footerText">With all our love, Siya &amp; Dev</p>
+            <a href="#hero" class="back-top-link">Back to the top</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         PERSISTENT CORNER CONTROLS (MUSIC & CONTEXTUAL REPLAY/MENU)
+         ========================================================= -->
+    <div class="floating-controls">
+      <button
+        type="button"
+        class="icon-fab"
+        id="musicToggleBtn"
+        aria-label="Toggle background music"
+        aria-pressed="false"
+        title="Play / Pause Music"
+      >
+        <svg class="music-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 18V5l11-2v13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.8" />
+          <circle cx="17" cy="16" r="3" stroke="currentColor" stroke-width="1.8" />
+          <line class="mute-slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="right-fab-group">
+        <!-- Replay button on Hero; Quick Menu when scrolled lower -->
+        <button
+          type="button"
+          class="icon-fab"
+          id="replayIntroBtn"
+          aria-label="Replay curtain reveal"
+          title="Replay Curtain Reveal"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3 3v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-fab is-hidden-fab"
+          id="quickMenuBtn"
+          aria-label="Open section menu"
+          aria-expanded="false"
+          title="Sections"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="4" y1="17" x2="20" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Jump Popover Menu -->
+    <nav class="quick-menu" id="quickMenu" aria-label="Quick section links" hidden>
+      <a href="#hero" class="quick-link">Home</a>
+      <a href="#invitation" class="quick-link">Our Invitation</a>
+      <a href="#save-the-date" class="quick-link">Save the Date</a>
+      <a href="#celebrations" class="quick-link">Celebrations &amp; RSVP</a>
+      <button type="button" class="quick-link quick-replay" id="menuReplayBtn">Replay Cover ↻</button>
+      <button type="button" class="quick-link quick-replay" id="menuReplayLoadingBtn">Replay Loading Video ↻</button>
+    </nav>
+
+    <!-- Simple Built-in RSVP Modal (Used when config.rsvpUrl is empty) -->
+    <div class="rsvp-modal" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle" hidden>
+      <div class="rsvp-modal-card">
+        <button type="button" class="modal-close" id="rsvpCloseBtn" aria-label="Close RSVP dialog">&times;</button>
+        <h3 id="rsvpModalTitle" class="script-heading modal-heading">Send your blessings</h3>
+        <form id="rsvpForm" class="rsvp-form">
+          <label>
+            <span>Your Name</span>
+            <input type="text" name="guestName" placeholder="e.g., Aarav Sharma" required />
+          </label>
+          <label>
+            <span>Attending</span>
+            <select name="attendance">
+              <option value="attending">Joyfully Attending</option>
+              <option value="blessings">Sending Warm Blessings</option>
+            </select>
+          </label>
+          <label>
+            <span>Guests</span>
+            <input type="number" name="guestCount" min="1" max="10" value="2" />
+          </label>
+          <label>
+            <span>A Note for Siya &amp; Dev</span>
+            <textarea name="message" rows="2" placeholder="Wishing you a lifetime of love..."></textarea>
+          </label>
+          <button type="submit" class="pill-btn primary-pill full-width">Confirm RSVP</button>
+        </form>
+        <div class="rsvp-success" id="rsvpSuccess" hidden>
+          <p class="success-title">Thank you for your warm wishes!</p>
+          <p class="success-sub" id="rsvpSuccessDetail"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional custom MP3 audio element -->
+  <audio id="bgAudio" loop preload="none"></audio>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
